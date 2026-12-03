@@ -2,6 +2,7 @@
 
 基于 WorldSBK 官方 Pulselive API 构建的 FIM WorldSSP（世界超级运动锦标赛）多赛季单文件静态数据看板，保留 2026 完整赛季并持续追踪 2027 赛季。
 
+- **Netlify 在线访问**：https://wsbk-ssp-dashboard.netlify.app
 - **GitHub Pages 在线访问**：https://moonquake2004.github.io/wsbk-ssp-dashboard/
 - **GitHub 仓库**：https://github.com/moonquake2004/wsbk-ssp-dashboard
 
