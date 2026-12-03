@@ -1,10 +1,21 @@
 # WorldSSP 多赛季成绩看板（2026–2027）
 
-基于 WorldSBK 官方 Pulselive API 构建的 FIM WorldSSP（世界超级运动锦标赛）多赛季单文件静态数据看板，保留 2026 完整赛季并持续追踪 2027 赛季。
+基于 WorldSBK 官方 Pulselive API 构建的 FIM WorldSSP（世界超级运动锦标赛）多赛季单文件静态数据看板，保留 2026 完整赛季并持续追踪 2027 赛季（含 10 月上海国际赛车场收官战）。
 
 - **Netlify 在线访问**：https://wsbk-ssp-dashboard.netlify.app
 - **GitHub Pages 在线访问**：https://moonquake2004.github.io/wsbk-ssp-dashboard/
 - **GitHub 仓库**：https://github.com/moonquake2004/wsbk-ssp-dashboard
+
+## 页面预览
+
+### 赛季概览 & 2026/2027 赛历卡片
+![Overview](docs/overview.png)
+
+### Top 5 积分走势 & 双车手 Head-to-Head PK
+![Standings](docs/standings.png)
+
+### 厂商 BoP 实战矩阵 & 深度分析榜单
+![Analytics](docs/analytics.png)
 
 ## 主要功能
 
@@ -27,6 +38,7 @@
 ├── data.json           # 当前活跃赛季（2027）聚合数据
 ├── seasons/            # 按年份归档的赛季数据（2026.json、2027.json）
 ├── history_cache.json  # 历年赛道冠军与最快圈缓存
+├── docs/               # README 预览截图
 └── index.html          # 构建产物（单文件可独立运行与托管）
 ```
 
@@ -45,3 +57,19 @@ bash fetch_history.sh
 # 重建单文件 index.html
 python3 build.py
 ```
+
+---
+
+## English Overview
+
+A zero-dependency, single-file static analytics dashboard for the **FIM Supersport World Championship (WorldSSP)** powered by the official WorldSBK Pulselive API, archiving the full **2026** season and tracking **2027** (including the Shanghai International Circuit season finale).
+
+- **Live Demo (Netlify)**: https://wsbk-ssp-dashboard.netlify.app
+- **Live Demo (GitHub Pages)**: https://moonquake2004.github.io/wsbk-ssp-dashboard/
+
+### Highlights
+- **Multi-Season Cards**: Switch seamlessly between 2027 and 2026 with season summary cards, 12-round progress timelines, and track history (2023–2026).
+- **SVG Points Progression & Rider PK**: Pure-SVG cumulative points chart for the Top 5 riders plus side-by-side Head-to-Head rider comparison.
+- **Manufacturer BoP & Deep Analytics**: Top speed vs. grid/finish averages, DNF rates, Overtake King (`Grid → Finish`), Saturday vs. Sunday delta, and Teammate H2H.
+- **Team Hub & Official Regulations**: Dedicated team cards & roster breakdown, plus Next Generation BoP & sporting regulation guides for 2026 and 2027.
+- **Command Palette & Exports**: `Cmd/Ctrl + K` quick search, hash routing, responsive mobile layout, CSV exports, and one-click race recap copy.
