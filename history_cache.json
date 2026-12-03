@@ -2,97 +2,65 @@
   "ARAGO": {
     "2023": [
       {
-        "race": "RC1",
+        "race": "RC2",
+        "session_id": "002",
         "winner": "Nicolo Bulega",
-        "fl_ms": 113488,
+        "fl_ms": 153191,
         "fl_rider": ""
       },
       {
-        "race": "RC2",
-        "winner": "Nicolo Bulega",
-        "fl_ms": 113191,
-        "fl_rider": ""
-      }
-    ],
-    "2024": [
-      {
         "race": "RC1",
-        "winner": "Adrian Huertas",
-        "fl_ms": 112797,
-        "fl_rider": "Stefano Manzi"
-      },
-      {
-        "race": "RC2",
-        "winner": "Yari Montella",
-        "fl_ms": 112862,
-        "fl_rider": "Valentin Debise"
-      }
-    ],
-    "2025": [
-      {
-        "race": "RC1",
-        "winner": "Valentin Debise",
-        "fl_ms": 113117,
-        "fl_rider": "Philipp Oettl"
-      },
-      {
-        "race": "RC2",
-        "winner": "Can Oncu",
-        "fl_ms": 112906,
-        "fl_rider": "Valentin Debise"
-      }
-    ],
-    "2023": [
-      {
-        "race": "RC1",
-        "winner": "Nicolo Bulega",
-        "team": "Aruba.it Racing WorldSSP Team",
-        "motorcycle": "Ducati Panigale V2",
-        "fl_ms": 113488,
-        "fl_rider": ""
-      },
-      {
-        "race": "RC2",
-        "winner": "Nicolo Bulega",
-        "team": "Aruba.it Racing WorldSSP Team",
-        "motorcycle": "Ducati Panigale V2",
-        "fl_ms": 113191,
+        "session_id": "101",
+        "winner": "",
+        "fl_ms": null,
         "fl_rider": ""
       }
     ],
     "2024": [
       {
         "race": "RC1",
+        "session_id": "001",
         "winner": "Adrian Huertas",
-        "team": "Aruba.it Racing WorldSSP Team",
-        "motorcycle": "Ducati Panigale V2",
-        "fl_ms": 112797,
+        "fl_ms": 152797,
         "fl_rider": "Stefano Manzi"
       },
       {
         "race": "RC2",
-        "winner": "Yari Montella",
-        "team": "Barni Spark Racing Team",
-        "motorcycle": "Ducati Panigale V2",
-        "fl_ms": 112862,
-        "fl_rider": "Valentin Debise"
+        "session_id": "102",
+        "winner": "",
+        "fl_ms": null,
+        "fl_rider": ""
       }
     ],
     "2025": [
       {
         "race": "RC1",
+        "session_id": "001",
         "winner": "Valentin Debise",
-        "team": "Renzi Corse",
-        "motorcycle": "Ducati Panigale V2",
-        "fl_ms": 113117,
+        "fl_ms": 153117,
         "fl_rider": "Philipp Oettl"
       },
       {
         "race": "RC2",
+        "session_id": "002",
         "winner": "Can Oncu",
-        "team": "Yamaha BLU CRU Evan Bros Team",
-        "motorcycle": "Yamaha YZF-R9",
-        "fl_ms": 112906,
+        "fl_ms": 152906,
+        "fl_rider": "Valentin Debise"
+      }
+    ],
+    "2026": [
+      {
+        "race": "RC1",
+        "session_id": "001",
+        "winner": "Alessandro Zaccone",
+        "fl_ms": 153048,
+        "fl_rider": "Tom Booth-Amos"
+      },
+      {
+        "race": "RC2",
+        "session_id": "002",
+        "winner": "Jaume Masia",
+        "fl_ms": 153300,
         "fl_rider": "Valentin Debise"
       }
     ]
@@ -100,98 +68,66 @@
   "PHILL": {
     "2023": [
       {
-        "race": "RC1",
-        "winner": "Can Oncu",
-        "fl_ms": null,
-        "fl_rider": ""
+        "race": "RC2",
+        "session_id": "002",
+        "winner": "Nicolo Bulega",
+        "fl_ms": 133853,
+        "fl_rider": "Stefano Manzi"
       },
       {
-        "race": "RC2",
+        "race": "RC1",
+        "session_id": "101",
         "winner": "Nicolo Bulega",
-        "fl_ms": 93853,
-        "fl_rider": "Stefano Manzi"
+        "fl_ms": 146897,
+        "fl_rider": ""
       }
     ],
     "2024": [
       {
         "race": "RC1",
+        "session_id": "001",
         "winner": "Yari Montella",
-        "fl_ms": 91271,
+        "fl_ms": 131271,
         "fl_rider": ""
       },
       {
         "race": "RC2",
+        "session_id": "002",
         "winner": "Yari Montella",
-        "fl_ms": 91530,
+        "fl_ms": 131530,
         "fl_rider": "Marcel Schroetter"
       }
     ],
     "2025": [
       {
         "race": "RC1",
+        "session_id": "001",
         "winner": "Stefano Manzi",
-        "fl_ms": 92643,
+        "fl_ms": 132643,
         "fl_rider": "Bo Bendsneyder"
       },
       {
         "race": "RC2",
+        "session_id": "002",
         "winner": "Tom Booth-Amos",
-        "fl_ms": 92300,
+        "fl_ms": 132300,
         "fl_rider": "Bo Bendsneyder"
       }
     ],
-    "2023": [
+    "2026": [
       {
         "race": "RC1",
-        "winner": "Can Oncu",
-        "team": "Kawasaki Puccetti Racing",
-        "motorcycle": "",
-        "fl_ms": null,
+        "session_id": "001",
+        "winner": "Jaume Masia",
+        "fl_ms": 132310,
         "fl_rider": ""
       },
       {
         "race": "RC2",
-        "winner": "Nicolo Bulega",
-        "team": "Aruba.it Racing WorldSSP Team",
-        "motorcycle": "Ducati Panigale V2",
-        "fl_ms": 93853,
-        "fl_rider": "Stefano Manzi"
-      }
-    ],
-    "2024": [
-      {
-        "race": "RC1",
-        "winner": "Yari Montella",
-        "team": "Barni Spark Racing Team",
-        "motorcycle": "Ducati Panigale V2",
-        "fl_ms": 91271,
-        "fl_rider": ""
-      },
-      {
-        "race": "RC2",
-        "winner": "Yari Montella",
-        "team": "Barni Spark Racing Team",
-        "motorcycle": "Ducati Panigale V2",
-        "fl_ms": 91530,
-        "fl_rider": "Marcel Schroetter"
-      }
-    ],
-    "2025": [
-      {
-        "race": "RC1",
-        "winner": "Stefano Manzi",
-        "team": "Pata Yamaha Ten Kate Racing",
-        "motorcycle": "Yamaha YZF-R9",
-        "fl_ms": 92643,
-        "fl_rider": "Bo Bendsneyder"
-      },
-      {
-        "race": "RC2",
-        "winner": "Tom Booth-Amos",
-        "team": "PTR Triumph Factory Racing",
-        "motorcycle": "",
-        "fl_ms": 92300,
-        "fl_rider": "Bo Bendsneyder"
+        "session_id": "002",
+        "winner": "Albert Arenas",
+        "fl_ms": 132452,
+        "fl_rider": "Oli Bayliss"
       }
     ]
   },
@@ -199,96 +135,64 @@
     "2023": [
       {
         "race": "RC1",
+        "session_id": "001",
         "winner": "Nicolo Bulega",
-        "fl_ms": 95301,
+        "fl_ms": 135301,
         "fl_rider": ""
       },
       {
         "race": "RC2",
+        "session_id": "002",
         "winner": "Tarran Mackenzie",
-        "fl_ms": 95027,
+        "fl_ms": 135027,
         "fl_rider": "Nicolo Bulega"
       }
     ],
     "2024": [
       {
         "race": "RC1",
+        "session_id": "001",
         "winner": "Adrian Huertas",
-        "fl_ms": 94834,
+        "fl_ms": 134834,
         "fl_rider": "Stefano Manzi"
       },
       {
         "race": "RC2",
+        "session_id": "002",
         "winner": "Adrian Huertas",
-        "fl_ms": 95083,
+        "fl_ms": 135083,
         "fl_rider": "Stefano Manzi"
       }
     ],
     "2025": [
       {
         "race": "RC1",
+        "session_id": "001",
         "winner": "Jaume Masia",
-        "fl_ms": 94403,
+        "fl_ms": 134403,
         "fl_rider": ""
       },
       {
         "race": "RC2",
+        "session_id": "002",
         "winner": "Can Oncu",
-        "fl_ms": 94338,
+        "fl_ms": 134338,
         "fl_rider": "Jaume Masia"
       }
     ],
-    "2023": [
+    "2026": [
       {
         "race": "RC1",
-        "winner": "Nicolo Bulega",
-        "team": "Aruba.it Racing WorldSSP Team",
-        "motorcycle": "Ducati Panigale V2",
-        "fl_ms": 95301,
+        "session_id": "001",
+        "winner": "Valentin Debise",
+        "fl_ms": 134336,
         "fl_rider": ""
       },
       {
         "race": "RC2",
-        "winner": "Tarran Mackenzie",
-        "team": "PETRONAS MIE Racing Honda Team",
-        "motorcycle": "Honda CBR600RR",
-        "fl_ms": 95027,
-        "fl_rider": "Nicolo Bulega"
-      }
-    ],
-    "2024": [
-      {
-        "race": "RC1",
-        "winner": "Adrian Huertas",
-        "team": "Aruba.it Racing WorldSSP Team",
-        "motorcycle": "Ducati Panigale V2",
-        "fl_ms": 94834,
-        "fl_rider": "Stefano Manzi"
-      },
-      {
-        "race": "RC2",
-        "winner": "Adrian Huertas",
-        "team": "Aruba.it Racing WorldSSP Team",
-        "motorcycle": "Ducati Panigale V2",
-        "fl_ms": 95083,
-        "fl_rider": "Stefano Manzi"
-      }
-    ],
-    "2025": [
-      {
-        "race": "RC1",
-        "winner": "Jaume Masia",
-        "team": "Orelac Racing Verdnatura",
-        "motorcycle": "Ducati Panigale V2",
-        "fl_ms": 94403,
-        "fl_rider": ""
-      },
-      {
-        "race": "RC2",
-        "winner": "Can Oncu",
-        "team": "Yamaha BLU CRU Evan Bros Team",
-        "motorcycle": "Yamaha YZF-R9",
-        "fl_ms": 94338,
+        "session_id": "002",
+        "winner": "Valentin Debise",
+        "fl_ms": 134130,
         "fl_rider": "Jaume Masia"
       }
     ]
@@ -297,97 +201,65 @@
     "2023": [
       {
         "race": "RC1",
+        "session_id": "001",
         "winner": "Nicolo Bulega",
-        "fl_ms": 100928,
+        "fl_ms": 140928,
         "fl_rider": "Valentin Debise"
       },
       {
         "race": "RC2",
+        "session_id": "002",
         "winner": "Nicolo Bulega",
-        "fl_ms": 100520,
-        "fl_rider": "Valentin Debise"
-      }
-    ],
-    "2024": [
-      {
-        "race": "RC1",
-        "winner": "Niki Tuuli",
-        "fl_ms": 103122,
-        "fl_rider": "Can Oncu"
-      },
-      {
-        "race": "RC2",
-        "winner": "Yari Montella",
-        "fl_ms": 100027,
-        "fl_rider": "Stefano Manzi"
-      }
-    ],
-    "2025": [
-      {
-        "race": "RC1",
-        "winner": "Stefano Manzi",
-        "fl_ms": 100400,
-        "fl_rider": "Can Oncu"
-      },
-      {
-        "race": "RC2",
-        "winner": "Stefano Manzi",
-        "fl_ms": 100319,
-        "fl_rider": "Can Oncu"
-      }
-    ],
-    "2023": [
-      {
-        "race": "RC1",
-        "winner": "Nicolo Bulega",
-        "team": "Aruba.it Racing WorldSSP Team",
-        "motorcycle": "Ducati Panigale V2",
-        "fl_ms": 100928,
-        "fl_rider": "Valentin Debise"
-      },
-      {
-        "race": "RC2",
-        "winner": "Nicolo Bulega",
-        "team": "Aruba.it Racing WorldSSP Team",
-        "motorcycle": "Ducati Panigale V2",
-        "fl_ms": 100520,
+        "fl_ms": 140520,
         "fl_rider": "Valentin Debise"
       }
     ],
     "2024": [
       {
         "race": "RC1",
+        "session_id": "001",
         "winner": "Niki Tuuli",
-        "team": "EAB Racing Team",
-        "motorcycle": "Ducati Panigale V2",
-        "fl_ms": 103122,
+        "fl_ms": 143122,
         "fl_rider": "Can Oncu"
       },
       {
         "race": "RC2",
-        "winner": "Yari Montella",
-        "team": "Barni Spark Racing Team",
-        "motorcycle": "Ducati Panigale V2",
-        "fl_ms": 100027,
-        "fl_rider": "Stefano Manzi"
+        "session_id": "102",
+        "winner": "",
+        "fl_ms": null,
+        "fl_rider": ""
       }
     ],
     "2025": [
       {
         "race": "RC1",
+        "session_id": "001",
         "winner": "Stefano Manzi",
-        "team": "Pata Yamaha Ten Kate Racing",
-        "motorcycle": "Yamaha YZF-R9",
-        "fl_ms": 100400,
+        "fl_ms": 140400,
         "fl_rider": "Can Oncu"
       },
       {
         "race": "RC2",
+        "session_id": "002",
         "winner": "Stefano Manzi",
-        "team": "Pata Yamaha Ten Kate Racing",
-        "motorcycle": "Yamaha YZF-R9",
-        "fl_ms": 100319,
+        "fl_ms": 140319,
         "fl_rider": "Can Oncu"
+      }
+    ],
+    "2026": [
+      {
+        "race": "RC1",
+        "session_id": "001",
+        "winner": "Can Oncu",
+        "fl_ms": 139868,
+        "fl_rider": "Tom Booth-Amos"
+      },
+      {
+        "race": "RC2",
+        "session_id": "102",
+        "winner": "Roberto Garcia",
+        "fl_ms": 139743,
+        "fl_rider": "Albert Arenas"
       }
     ]
   },
@@ -395,97 +267,65 @@
     "2023": [
       {
         "race": "RC1",
+        "session_id": "001",
         "winner": "Nicolo Bulega",
-        "fl_ms": 89511,
+        "fl_ms": 129511,
         "fl_rider": ""
       },
       {
         "race": "RC2",
+        "session_id": "002",
         "winner": "Nicolo Bulega",
-        "fl_ms": 89018,
+        "fl_ms": 129018,
         "fl_rider": ""
       }
     ],
     "2024": [
       {
         "race": "RC1",
+        "session_id": "001",
         "winner": "Adrian Huertas",
-        "fl_ms": 88861,
+        "fl_ms": 128861,
         "fl_rider": ""
       },
       {
         "race": "RC2",
+        "session_id": "102",
         "winner": "Adrian Huertas",
-        "fl_ms": null,
-        "fl_rider": ""
+        "fl_ms": 128637,
+        "fl_rider": "Yari Montella"
       }
     ],
     "2025": [
       {
         "race": "RC1",
+        "session_id": "001",
         "winner": "Stefano Manzi",
-        "fl_ms": 89511,
+        "fl_ms": 129511,
         "fl_rider": ""
       },
       {
         "race": "RC2",
+        "session_id": "002",
         "winner": "Can Oncu",
-        "fl_ms": 89462,
+        "fl_ms": 129462,
         "fl_rider": "Jaume Masia"
       }
     ],
-    "2023": [
+    "2026": [
       {
         "race": "RC1",
-        "winner": "Nicolo Bulega",
-        "team": "Aruba.it Racing WorldSSP Team",
-        "motorcycle": "Ducati Panigale V2",
-        "fl_ms": 89511,
+        "session_id": "001",
+        "winner": "Tom Booth-Amos",
+        "fl_ms": 128919,
         "fl_rider": ""
       },
       {
         "race": "RC2",
-        "winner": "Nicolo Bulega",
-        "team": "Aruba.it Racing WorldSSP Team",
-        "motorcycle": "Ducati Panigale V2",
-        "fl_ms": 89018,
-        "fl_rider": ""
-      }
-    ],
-    "2024": [
-      {
-        "race": "RC1",
-        "winner": "Adrian Huertas",
-        "team": "Aruba.it Racing WorldSSP Team",
-        "motorcycle": "Ducati Panigale V2",
-        "fl_ms": 88861,
-        "fl_rider": ""
-      },
-      {
-        "race": "RC2",
-        "winner": "Adrian Huertas",
-        "team": "Aruba.it Racing WorldSSP Team",
-        "motorcycle": "Ducati Panigale V2",
-        "fl_ms": null,
-        "fl_rider": ""
-      }
-    ],
-    "2025": [
-      {
-        "race": "RC1",
-        "winner": "Stefano Manzi",
-        "team": "Pata Yamaha Ten Kate Racing",
-        "motorcycle": "Yamaha YZF-R9",
-        "fl_ms": 89511,
-        "fl_rider": ""
-      },
-      {
-        "race": "RC2",
-        "winner": "Can Oncu",
-        "team": "Yamaha BLU CRU Evan Bros Team",
-        "motorcycle": "Yamaha YZF-R9",
-        "fl_ms": 89462,
-        "fl_rider": "Jaume Masia"
+        "session_id": "002",
+        "winner": "Tom Booth-Amos",
+        "fl_ms": 128850,
+        "fl_rider": "Valentin Debise"
       }
     ]
   },
@@ -493,195 +333,65 @@
     "2023": [
       {
         "race": "RC1",
+        "session_id": "001",
         "winner": "Nicolo Bulega",
-        "fl_ms": 97933,
+        "fl_ms": 137933,
         "fl_rider": "Federico Caricasulo"
       },
       {
         "race": "RC2",
+        "session_id": "002",
         "winner": "Stefano Manzi",
-        "fl_ms": 97470,
+        "fl_ms": 137470,
         "fl_rider": "Federico Caricasulo"
       }
     ],
     "2024": [
       {
         "race": "RC1",
+        "session_id": "001",
         "winner": "Adrian Huertas",
-        "fl_ms": 97404,
+        "fl_ms": 137404,
         "fl_rider": ""
       },
       {
         "race": "RC2",
+        "session_id": "002",
         "winner": "Adrian Huertas",
-        "fl_ms": 97114,
+        "fl_ms": 137114,
         "fl_rider": ""
       }
     ],
     "2025": [
       {
         "race": "RC1",
+        "session_id": "001",
         "winner": "Stefano Manzi",
-        "fl_ms": 97536,
+        "fl_ms": 137536,
         "fl_rider": "Filippo Farioli"
       },
       {
         "race": "RC2",
+        "session_id": "002",
         "winner": "Can Oncu",
-        "fl_ms": 97741,
+        "fl_ms": 137741,
         "fl_rider": "Tom Booth-Amos"
       }
     ],
-    "2023": [
+    "2026": [
       {
         "race": "RC1",
-        "winner": "Nicolo Bulega",
-        "team": "Aruba.it Racing WorldSSP Team",
-        "motorcycle": "Ducati Panigale V2",
-        "fl_ms": 97933,
-        "fl_rider": "Federico Caricasulo"
-      },
-      {
-        "race": "RC2",
-        "winner": "Stefano Manzi",
-        "team": "Ten Kate Racing Yamaha",
-        "motorcycle": "",
-        "fl_ms": 97470,
-        "fl_rider": "Federico Caricasulo"
-      }
-    ],
-    "2024": [
-      {
-        "race": "RC1",
-        "winner": "Adrian Huertas",
-        "team": "Aruba.it Racing WorldSSP Team",
-        "motorcycle": "Ducati Panigale V2",
-        "fl_ms": 97404,
+        "session_id": "001",
+        "winner": "Valentin Debise",
+        "fl_ms": 137216,
         "fl_rider": ""
       },
       {
         "race": "RC2",
-        "winner": "Adrian Huertas",
-        "team": "Aruba.it Racing WorldSSP Team",
-        "motorcycle": "Ducati Panigale V2",
-        "fl_ms": 97114,
-        "fl_rider": ""
-      }
-    ],
-    "2025": [
-      {
-        "race": "RC1",
-        "winner": "Stefano Manzi",
-        "team": "Pata Yamaha Ten Kate Racing",
-        "motorcycle": "Yamaha YZF-R9",
-        "fl_ms": 97536,
-        "fl_rider": "Filippo Farioli"
-      },
-      {
-        "race": "RC2",
-        "winner": "Can Oncu",
-        "team": "Yamaha BLU CRU Evan Bros Team",
-        "motorcycle": "Yamaha YZF-R9",
-        "fl_ms": 97741,
-        "fl_rider": "Tom Booth-Amos"
-      }
-    ]
-  },
-  "JEREZ": {
-    "2023": [
-      {
-        "race": "RC1",
-        "winner": "Nicolo Bulega",
-        "fl_ms": 101875,
-        "fl_rider": ""
-      },
-      {
-        "race": "RC2",
-        "winner": "Nicolo Bulega",
-        "fl_ms": null,
-        "fl_rider": ""
-      }
-    ],
-    "2024": [
-      {
-        "race": "RC1",
-        "winner": "Stefano Manzi",
-        "fl_ms": 102568,
-        "fl_rider": "Federico Caricasulo"
-      },
-      {
-        "race": "RC2",
-        "winner": "Stefano Manzi",
-        "fl_ms": 102985,
-        "fl_rider": "Adrian Huertas"
-      }
-    ],
-    "2025": [
-      {
-        "race": "RC1",
-        "winner": "Stefano Manzi",
-        "fl_ms": 102702,
-        "fl_rider": "Can Oncu"
-      },
-      {
-        "race": "RC2",
-        "winner": "Jaume Masia",
-        "fl_ms": 102654,
-        "fl_rider": "Can Oncu"
-      }
-    ],
-    "2023": [
-      {
-        "race": "RC1",
-        "winner": "Nicolo Bulega",
-        "team": "Aruba.it Racing WorldSSP Team",
-        "motorcycle": "Ducati Panigale V2",
-        "fl_ms": 101875,
-        "fl_rider": ""
-      },
-      {
-        "race": "RC2",
-        "winner": "Nicolo Bulega",
-        "team": "Aruba.it Racing WorldSSP Team",
-        "motorcycle": "Ducati Panigale V2",
-        "fl_ms": null,
-        "fl_rider": ""
-      }
-    ],
-    "2024": [
-      {
-        "race": "RC1",
-        "winner": "Stefano Manzi",
-        "team": "Pata Yamaha Ten Kate Racing",
-        "motorcycle": "",
-        "fl_ms": 102568,
-        "fl_rider": "Federico Caricasulo"
-      },
-      {
-        "race": "RC2",
-        "winner": "Stefano Manzi",
-        "team": "Pata Yamaha Ten Kate Racing",
-        "motorcycle": "",
-        "fl_ms": 102985,
-        "fl_rider": "Adrian Huertas"
-      }
-    ],
-    "2025": [
-      {
-        "race": "RC1",
-        "winner": "Stefano Manzi",
-        "team": "Pata Yamaha Ten Kate Racing",
-        "motorcycle": "Yamaha YZF-R9",
-        "fl_ms": 102702,
-        "fl_rider": "Can Oncu"
-      },
-      {
-        "race": "RC2",
-        "winner": "Jaume Masia",
-        "team": "Orelac Racing Verdnatura",
-        "motorcycle": "Ducati Panigale V2",
-        "fl_ms": 102654,
-        "fl_rider": "Can Oncu"
+        "session_id": "002",
+        "winner": "Albert Arenas",
+        "fl_ms": 137518,
+        "fl_rider": "Aldi Mahendra"
       }
     ]
   },
@@ -689,97 +399,65 @@
     "2023": [
       {
         "race": "RC1",
+        "session_id": "001",
         "winner": "Nicolo Bulega",
-        "fl_ms": 97831,
+        "fl_ms": 137831,
         "fl_rider": ""
       },
       {
         "race": "RC2",
+        "session_id": "002",
         "winner": "Nicolo Bulega",
-        "fl_ms": 97607,
-        "fl_rider": ""
-      }
-    ],
-    "2024": [
-      {
-        "race": "RC1",
-        "winner": "Adrian Huertas",
-        "fl_ms": 100176,
-        "fl_rider": "Federico Caricasulo"
-      },
-      {
-        "race": "RC2",
-        "winner": "Glenn van Straalen",
-        "fl_ms": 105814,
-        "fl_rider": "Bahattin Sofuoglu"
-      }
-    ],
-    "2025": [
-      {
-        "race": "RC1",
-        "winner": "Bo Bendsneyder",
-        "fl_ms": 96952,
-        "fl_rider": "Stefano Manzi"
-      },
-      {
-        "race": "RC2",
-        "winner": "Can Oncu",
-        "fl_ms": 97764,
-        "fl_rider": "Marcel Schroetter"
-      }
-    ],
-    "2023": [
-      {
-        "race": "RC1",
-        "winner": "Nicolo Bulega",
-        "team": "Aruba.it Racing WorldSSP Team",
-        "motorcycle": "Ducati Panigale V2",
-        "fl_ms": 97831,
-        "fl_rider": ""
-      },
-      {
-        "race": "RC2",
-        "winner": "Nicolo Bulega",
-        "team": "Aruba.it Racing WorldSSP Team",
-        "motorcycle": "Ducati Panigale V2",
-        "fl_ms": 97607,
+        "fl_ms": 137607,
         "fl_rider": ""
       }
     ],
     "2024": [
       {
-        "race": "RC1",
-        "winner": "Adrian Huertas",
-        "team": "Aruba.it Racing WorldSSP Team",
-        "motorcycle": "Ducati Panigale V2",
-        "fl_ms": 100176,
-        "fl_rider": "Federico Caricasulo"
+        "race": "RC2",
+        "session_id": "002",
+        "winner": "Glenn van Straalen",
+        "fl_ms": 145814,
+        "fl_rider": "Bahattin Sofuoglu"
       },
       {
-        "race": "RC2",
-        "winner": "Glenn van Straalen",
-        "team": "Pata Yamaha Ten Kate Racing",
-        "motorcycle": "",
-        "fl_ms": 105814,
-        "fl_rider": "Bahattin Sofuoglu"
+        "race": "RC1",
+        "session_id": "101",
+        "winner": "",
+        "fl_ms": null,
+        "fl_rider": ""
       }
     ],
     "2025": [
       {
         "race": "RC1",
+        "session_id": "001",
         "winner": "Bo Bendsneyder",
-        "team": "MV Agusta Reparto Corse",
-        "motorcycle": "MV Agusta F3 800 RR",
-        "fl_ms": 96952,
+        "fl_ms": 136952,
         "fl_rider": "Stefano Manzi"
       },
       {
         "race": "RC2",
+        "session_id": "002",
         "winner": "Can Oncu",
-        "team": "Yamaha BLU CRU Evan Bros Team",
-        "motorcycle": "Yamaha YZF-R9",
-        "fl_ms": 97764,
+        "fl_ms": 137764,
         "fl_rider": "Marcel Schroetter"
+      }
+    ],
+    "2026": [
+      {
+        "race": "RC1",
+        "session_id": "001",
+        "winner": "Jaume Masia",
+        "fl_ms": 137085,
+        "fl_rider": "Albert Arenas"
+      },
+      {
+        "race": "RC2",
+        "session_id": "002",
+        "winner": "Philipp Oettl",
+        "fl_ms": 137145,
+        "fl_rider": "Tom Booth-Amos"
       }
     ]
   },
@@ -787,51 +465,65 @@
     "2023": [
       {
         "race": "RC1",
+        "session_id": "001",
         "winner": "Nicolo Bulega",
-        "fl_ms": 103686,
+        "fl_ms": 143686,
         "fl_rider": "Yari Montella"
+      },
+      {
+        "race": "RC2",
+        "session_id": "002",
+        "winner": "Stefano Manzi",
+        "fl_ms": 143627,
+        "fl_rider": ""
+      }
+    ],
+    "2024": [
+      {
+        "race": "RC1",
+        "session_id": "001",
+        "winner": "Yari Montella",
+        "fl_ms": 143246,
+        "fl_rider": ""
+      },
+      {
+        "race": "RC2",
+        "session_id": "002",
+        "winner": "Yari Montella",
+        "fl_ms": 143578,
+        "fl_rider": "Adrian Huertas"
       }
     ],
     "2025": [
       {
         "race": "RC1",
+        "session_id": "001",
         "winner": "Can Oncu",
-        "fl_ms": 103251,
+        "fl_ms": 143251,
         "fl_rider": ""
       },
       {
         "race": "RC2",
+        "session_id": "002",
         "winner": "Bo Bendsneyder",
-        "fl_ms": 102909,
+        "fl_ms": 142909,
         "fl_rider": "Can Oncu"
       }
     ],
-    "2023": [
+    "2026": [
       {
         "race": "RC1",
-        "winner": "Nicolo Bulega",
-        "team": "Aruba.it Racing WorldSSP Team",
-        "motorcycle": "Ducati Panigale V2",
-        "fl_ms": 103686,
-        "fl_rider": "Yari Montella"
-      }
-    ],
-    "2025": [
-      {
-        "race": "RC1",
-        "winner": "Can Oncu",
-        "team": "Yamaha BLU CRU Evan Bros Team",
-        "motorcycle": "Yamaha YZF-R9",
-        "fl_ms": 103251,
+        "session_id": "001",
+        "winner": "Valentin Debise",
+        "fl_ms": 143634,
         "fl_rider": ""
       },
       {
         "race": "RC2",
-        "winner": "Bo Bendsneyder",
-        "team": "MV Agusta Reparto Corse",
-        "motorcycle": "MV Agusta F3 800 RR",
-        "fl_ms": 102909,
-        "fl_rider": "Can Oncu"
+        "session_id": "002",
+        "winner": "Valentin Debise",
+        "fl_ms": 143615,
+        "fl_rider": "Lucas Mahias"
       }
     ]
   },
@@ -839,65 +531,49 @@
     "2024": [
       {
         "race": "RC1",
+        "session_id": "001",
         "winner": "Adrian Huertas",
-        "fl_ms": 92213,
+        "fl_ms": 132213,
         "fl_rider": ""
       },
       {
         "race": "RC2",
+        "session_id": "002",
         "winner": "Stefano Manzi",
-        "fl_ms": 92117,
+        "fl_ms": 132117,
         "fl_rider": "Yari Montella"
       }
     ],
     "2025": [
       {
         "race": "RC1",
+        "session_id": "001",
         "winner": "Stefano Manzi",
-        "fl_ms": 92217,
+        "fl_ms": 132217,
         "fl_rider": "Tom Booth-Amos"
       },
       {
         "race": "RC2",
+        "session_id": "002",
         "winner": "Stefano Manzi",
-        "fl_ms": 92001,
+        "fl_ms": 132001,
         "fl_rider": "Lucas Mahias"
       }
     ],
-    "2024": [
-      {
-        "race": "RC1",
-        "winner": "Adrian Huertas",
-        "team": "Aruba.it Racing WorldSSP Team",
-        "motorcycle": "Ducati Panigale V2",
-        "fl_ms": 92213,
-        "fl_rider": ""
-      },
+    "2026": [
       {
         "race": "RC2",
-        "winner": "Stefano Manzi",
-        "team": "Pata Yamaha Ten Kate Racing",
-        "motorcycle": "",
-        "fl_ms": 92117,
-        "fl_rider": "Yari Montella"
-      }
-    ],
-    "2025": [
-      {
-        "race": "RC1",
-        "winner": "Stefano Manzi",
-        "team": "Pata Yamaha Ten Kate Racing",
-        "motorcycle": "Yamaha YZF-R9",
-        "fl_ms": 92217,
+        "session_id": "002",
+        "winner": "Jeremy Alcoba",
+        "fl_ms": 131587,
         "fl_rider": "Tom Booth-Amos"
       },
       {
-        "race": "RC2",
-        "winner": "Stefano Manzi",
-        "team": "Pata Yamaha Ten Kate Racing",
-        "motorcycle": "Yamaha YZF-R9",
-        "fl_ms": 92001,
-        "fl_rider": "Lucas Mahias"
+        "race": "RC1",
+        "session_id": "101",
+        "winner": "Jeremy Alcoba",
+        "fl_ms": 131822,
+        "fl_rider": "Tom Booth-Amos"
       }
     ]
   },
@@ -905,99 +581,49 @@
     "2024": [
       {
         "race": "RC1",
+        "session_id": "001",
         "winner": "Yari Montella",
-        "fl_ms": 100266,
+        "fl_ms": 140266,
         "fl_rider": ""
       },
       {
         "race": "RC2",
+        "session_id": "002",
         "winner": "Stefano Manzi",
-        "fl_ms": 100063,
+        "fl_ms": 140063,
         "fl_rider": ""
       }
     ],
     "2025": [
       {
         "race": "RC1",
+        "session_id": "001",
         "winner": "Valentin Debise",
-        "fl_ms": 99847,
+        "fl_ms": 139847,
         "fl_rider": "Roberto Garcia"
       },
       {
         "race": "RC2",
+        "session_id": "002",
         "winner": "Stefano Manzi",
-        "fl_ms": 99868,
+        "fl_ms": 139868,
         "fl_rider": "Jeremy Alcoba"
       }
     ],
-    "2024": [
+    "2026": [
       {
         "race": "RC1",
-        "winner": "Yari Montella",
-        "team": "Barni Spark Racing Team",
-        "motorcycle": "Ducati Panigale V2",
-        "fl_ms": 100266,
-        "fl_rider": ""
-      },
-      {
-        "race": "RC2",
-        "winner": "Stefano Manzi",
-        "team": "Pata Yamaha Ten Kate Racing",
-        "motorcycle": "",
-        "fl_ms": 100063,
-        "fl_rider": ""
-      }
-    ],
-    "2025": [
-      {
-        "race": "RC1",
-        "winner": "Valentin Debise",
-        "team": "Renzi Corse",
-        "motorcycle": "Ducati Panigale V2",
-        "fl_ms": 99847,
+        "session_id": "001",
+        "winner": "Tom Booth-Amos",
+        "fl_ms": 139444,
         "fl_rider": "Roberto Garcia"
       },
       {
         "race": "RC2",
-        "winner": "Stefano Manzi",
-        "team": "Pata Yamaha Ten Kate Racing",
-        "motorcycle": "Yamaha YZF-R9",
-        "fl_ms": 99868,
-        "fl_rider": "Jeremy Alcoba"
-      }
-    ]
-  },
-  "BALAT": {
-    "2025": [
-      {
-        "race": "RC1",
-        "winner": "Stefano Manzi",
-        "fl_ms": 103358,
-        "fl_rider": ""
-      },
-      {
-        "race": "RC2",
-        "winner": "Stefano Manzi",
-        "fl_ms": 103296,
-        "fl_rider": ""
-      }
-    ],
-    "2025": [
-      {
-        "race": "RC1",
-        "winner": "Stefano Manzi",
-        "team": "Pata Yamaha Ten Kate Racing",
-        "motorcycle": "Yamaha YZF-R9",
-        "fl_ms": 103358,
-        "fl_rider": ""
-      },
-      {
-        "race": "RC2",
-        "winner": "Stefano Manzi",
-        "team": "Pata Yamaha Ten Kate Racing",
-        "motorcycle": "Yamaha YZF-R9",
-        "fl_ms": 103296,
-        "fl_rider": ""
+        "session_id": "102",
+        "winner": "Jeremy Alcoba",
+        "fl_ms": 139093,
+        "fl_rider": "Valentin Debise"
       }
     ]
   }

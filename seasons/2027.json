@@ -1,0 +1,269 @@
+{
+  "season": 2027,
+  "category": "SSP",
+  "category_name": "WorldSSP",
+  "generated_at": "2026-12-03T15:36:35.121763Z",
+  "rounds": {
+    "ARA": {
+      "id": "ARA",
+      "name": "MotorLand Aragon",
+      "circuit": "Aragon",
+      "country": "ESP",
+      "start_date": "2027-05-21",
+      "end_date": "2027-05-23",
+      "status": "NOT-STARTED",
+      "circuit_id": "ARAGO",
+      "sequence_order": 5
+    },
+    "AUS": {
+      "id": "AUS",
+      "name": "Phillip Island Gran Prix Circuit",
+      "circuit": "Phillip Island",
+      "country": "AUS",
+      "start_date": "2027-02-19",
+      "end_date": "2027-02-21",
+      "status": "NOT-STARTED",
+      "circuit_id": "PHILL",
+      "sequence_order": 1
+    },
+    "CRE": {
+      "id": "CRE",
+      "name": "Cremona Circuit",
+      "circuit": "Cremona",
+      "country": "ITA",
+      "start_date": "2027-09-24",
+      "end_date": "2027-09-26",
+      "status": "NOT-STARTED",
+      "circuit_id": "CREMO",
+      "sequence_order": 10
+    },
+    "CZE": {
+      "id": "CZE",
+      "name": "Autodrom Most",
+      "circuit": "Most",
+      "country": "CZE",
+      "start_date": "2027-06-04",
+      "end_date": "2027-06-06",
+      "status": "NOT-STARTED",
+      "circuit_id": "MOST",
+      "sequence_order": 6
+    },
+    "EST": {
+      "id": "EST",
+      "name": "Circuito Estoril",
+      "circuit": "Estoril",
+      "country": "POR",
+      "start_date": "2027-10-15",
+      "end_date": "2027-10-17",
+      "status": "NOT-STARTED",
+      "circuit_id": "ESTOR",
+      "sequence_order": 11
+    },
+    "FRA": {
+      "id": "FRA",
+      "name": "Circuit de Nevers Magny-Cours",
+      "circuit": "Magny-Cours",
+      "country": "FRA",
+      "start_date": "2027-09-03",
+      "end_date": "2027-09-05",
+      "status": "NOT-STARTED",
+      "circuit_id": "MAGNY",
+      "sequence_order": 9
+    },
+    "GBR": {
+      "id": "GBR",
+      "name": "Donington Park Circuit",
+      "circuit": "Donington",
+      "country": "GBR",
+      "start_date": "2027-07-09",
+      "end_date": "2027-07-11",
+      "status": "NOT-STARTED",
+      "circuit_id": "DONIN",
+      "sequence_order": 8
+    },
+    "ITA": {
+      "id": "ITA",
+      "name": "Misano Circuit Sic 58",
+      "circuit": "Misano",
+      "country": "ITA",
+      "start_date": "2027-06-18",
+      "end_date": "2027-06-20",
+      "status": "NOT-STARTED",
+      "circuit_id": "MISAN",
+      "sequence_order": 7
+    },
+    "NED": {
+      "id": "NED",
+      "name": "TT Circuit Assen",
+      "circuit": "Assen",
+      "country": "NED",
+      "start_date": "2027-04-16",
+      "end_date": "2027-04-18",
+      "status": "NOT-STARTED",
+      "circuit_id": "ASSEN",
+      "sequence_order": 4
+    },
+    "POR": {
+      "id": "POR",
+      "name": "Autòdromo Internacional do Algarve",
+      "circuit": "Portimao",
+      "country": "POR",
+      "start_date": "2027-03-19",
+      "end_date": "2027-03-21",
+      "status": "NOT-STARTED",
+      "circuit_id": "PORTI",
+      "sequence_order": 2
+    },
+    "SHA": {
+      "id": "SHA",
+      "name": "Shanghai International Circuit",
+      "circuit": "Shanghai",
+      "country": "CHN",
+      "start_date": "2027-10-29",
+      "end_date": "2027-10-31",
+      "status": "NOT-STARTED",
+      "circuit_id": "SHANG",
+      "sequence_order": 12
+    },
+    "VAL": {
+      "id": "VAL",
+      "name": "Circuit Ricardo Tormo",
+      "circuit": "Valencia",
+      "country": "ESP",
+      "start_date": "2027-04-02",
+      "end_date": "2027-04-04",
+      "status": "NOT-STARTED",
+      "circuit_id": "VALEN",
+      "sequence_order": 3
+    }
+  },
+  "round_order": [
+    "AUS",
+    "POR",
+    "VAL",
+    "NED",
+    "ARA",
+    "CZE",
+    "ITA",
+    "GBR",
+    "FRA",
+    "CRE",
+    "EST",
+    "SHA"
+  ],
+  "circuits": {
+    "ARAGO": {
+      "id": "ARAGO",
+      "name": "Motorland Aragón",
+      "description": "Aragón",
+      "locality": "Alcañiz",
+      "country": "ESP",
+      "length_m": 5077,
+      "time_zone": "W. Europe Standard Time"
+    },
+    "PHILL": {
+      "id": "PHILL",
+      "name": "Phillip Island Grand Prix Circuit",
+      "description": "Phillip Island",
+      "locality": "Phillip Island",
+      "country": "AUS",
+      "length_m": 4445,
+      "time_zone": "AUS Eastern Standard Time"
+    },
+    "CREMO": {
+      "id": "CREMO",
+      "name": "Cremona Circuit",
+      "description": "Cremona",
+      "locality": "Cremona",
+      "country": "ITA",
+      "length_m": 3768,
+      "time_zone": "W. Europe Standard Time"
+    },
+    "MOST": {
+      "id": "MOST",
+      "name": "Most Autodrom",
+      "description": "Most",
+      "locality": "Most",
+      "country": "CZE",
+      "length_m": 4212,
+      "time_zone": "W. Europe Standard Time"
+    },
+    "ESTOR": {
+      "id": "ESTOR",
+      "name": "Circuito Estoril",
+      "description": "Estoril",
+      "locality": "Alcabideche",
+      "country": "POR",
+      "length_m": 4182,
+      "time_zone": "GMT Standard Time"
+    },
+    "MAGNY": {
+      "id": "MAGNY",
+      "name": "Circuit de Nevers Magny-Cours",
+      "description": "Magny-Cours",
+      "locality": "Nièvre",
+      "country": "FRA",
+      "length_m": 4411,
+      "time_zone": "W. Europe Standard Time"
+    },
+    "DONIN": {
+      "id": "DONIN",
+      "name": "Donington Park",
+      "description": "Donington Park",
+      "locality": "Leicestershire",
+      "country": "GBR",
+      "length_m": 4023,
+      "time_zone": "GMT Standard Time"
+    },
+    "MISAN": {
+      "id": "MISAN",
+      "name": "Misano Circuit Sic 58",
+      "description": "Misano",
+      "locality": "Misano Adriatico",
+      "country": "ITA",
+      "length_m": 4226,
+      "time_zone": "W. Europe Standard Time"
+    },
+    "ASSEN": {
+      "id": "ASSEN",
+      "name": "TT Circuit Assen",
+      "description": "TT Assen",
+      "locality": "Assen",
+      "country": "NED",
+      "length_m": 4542,
+      "time_zone": "W. Europe Standard Time"
+    },
+    "PORTI": {
+      "id": "PORTI",
+      "name": "Autódromo Internacional do Algarve",
+      "description": "Portimão",
+      "locality": "Portimão",
+      "country": "POR",
+      "length_m": 4592,
+      "time_zone": "W. Europe Standard Time"
+    },
+    "SHANG": {
+      "id": "SHANG",
+      "name": "Shanghai International Circuit",
+      "description": "Shanghai",
+      "locality": "Shanghai",
+      "country": "CHN",
+      "length_m": 5451,
+      "time_zone": "China Standard Time"
+    },
+    "VALEN": {
+      "id": "VALEN",
+      "name": "Circuito Ricardo Tormo",
+      "description": "Circuito Ricardo Tormo",
+      "locality": "Valencia",
+      "country": "ESP",
+      "length_m": 4005,
+      "time_zone": "W. Europe Standard Time"
+    }
+  },
+  "riders": {},
+  "teams": [],
+  "races": [],
+  "standings": [],
+  "manufacturer_standings": []
+}

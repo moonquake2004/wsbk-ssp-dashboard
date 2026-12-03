@@ -8,6 +8,7 @@ set -euo pipefail
 UA="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36"
 API="https://api.wsbk.pulselive.com"
 DIR="$(cd "$(dirname "$0")" && pwd)"
+export DIR
 RAW="$DIR/raw"
 mkdir -p "$RAW"
 
@@ -17,17 +18,17 @@ echo "=== 拉取历年 WorldSSP 赛道数据 ==="
 
 [ ! -f "$DIR/data.json" ] && { echo "❌ 请先运行 fetch_data.sh"; exit 1; }
 
-# 先读出 2026 有哪些赛道 (circuit_id 列表)
-CIRCUITS_2026=$(python3 -c "
+# 先读出当前赛季有哪些赛道 (circuit_id 列表)
+CUR_CIRCUITS=$(python3 -c "
 import json
 d = json.load(open('$DIR/data.json'))
 for cid in d.get('circuits', {}):
     print(cid)
 ")
-echo "2026 年赛道: $(echo \"$CIRCUITS_2026\" | wc -l | tr -d ' ')"
+echo "当前赛季赛道: $(echo \"$CUR_CIRCUITS\" | wc -l | tr -d ' ')"
 
 # 对每个历史赛季
-for YEAR in 2025 2024 2023; do
+for YEAR in 2026 2025 2024 2023; do
     echo ""
     echo "=== ${YEAR} 赛季 ==="
 
@@ -38,14 +39,14 @@ for YEAR in 2025 2024 2023; do
     }
     echo "  rounds.json ($(wc -c < "$OUTF") 字节)"
 
-    # 2. 找到该赛季中与 2026 赛道重合的分站
+    # 2. 找到该赛季中与当前赛季赛道重合的分站
     ROUNDS=$(python3 -c "
 import json
 import sys
 with open('$OUTF') as f:
     d = json.load(f)
-circuits_2026 = set('''
-$CIRCUITS_2026
+cur_circuits = set('''
+$CUR_CIRCUITS
 '''.strip().split())
 inc_circuits = {}
 for inc in d.get('included', []):
@@ -57,9 +58,8 @@ for r in d.get('data', []):
     circuit_rel = r.get('relationships', {}).get('circuit', {}).get('data', {})
     circuit_id = circuit_rel.get('id', '') if circuit_rel else ''
     circ_name = inc_circuits.get(circuit_id, circuit_id)
-    if circuit_id in circuits_2026:
+    if circuit_id in cur_circuits:
         print(f'{rd_id}|{circuit_id}|{circ_name}')
-    # 也匹配 PHILL -> ? 直接用 circuit_id 匹配
 ")
     [ -z "$ROUNDS" ] && { echo "  无匹配赛道"; continue; }
 
@@ -72,7 +72,7 @@ for r in d.get('data', []):
             echo "    sessions 获取失败"; continue
         }
         
-        # 4. 找 SSP RC1/RC2
+        # 4. 找 SSP RC1/RC2 (排除 Red Flag 场次)
         SSP_SIDS=$(python3 -c "
 import json
 with open('$SESS') as f:
@@ -82,6 +82,9 @@ for s in d.get('data', []):
     sa = s.get('attributes', {})
     sn = sa.get('short_name', '')
     if sn in ('RC1','RC2'):
+        desc = sa.get('description', '') or sa.get('brief_description', '')
+        if 'RED FLAG' in desc.upper():
+            continue
         src = sa.get('source_id', '')
         print(f'{sn}={src}')
 ")
@@ -102,12 +105,12 @@ echo "=== 聚合历史数据 ==="
 python3 <<'PYEOF'
 import json, os, glob
 
-DIR = os.path.dirname(os.path.abspath(__file__))
+DIR = os.environ.get("DIR") or os.getcwd()
 RAW = os.path.join(DIR, "raw")
 
-# 加载 2026 赛道信息
-d2026 = json.load(open(os.path.join(DIR, "data.json")))
-circuits_2026 = set(d2026.get("circuits", {}).keys())
+# 加载当前赛道信息
+d_cur = json.load(open(os.path.join(DIR, "data.json")))
+cur_circuits = set(d_cur.get("circuits", {}).keys())
 
 history = {}
 
@@ -139,7 +142,7 @@ for f in sorted(glob.glob(os.path.join(RAW, "hist_*.json"))):
                     circ_name = inc.get("attributes", {}).get("name", circuit_id)
             break
     
-    if not circuit_id or circuit_id not in circuits_2026:
+    if not circuit_id or circuit_id not in cur_circuits:
         continue
     
     # 解析结果文件
@@ -173,15 +176,21 @@ for f in sorted(glob.glob(os.path.join(RAW, "hist_*.json"))):
             fl_ms = fl
             fl_rider = rname
     
-    # 确定 race key (RC1/RC2)
-    # 从 sessions 文件推断
+    # 确定 race key (RC1/RC2)，并跳过 Red Flag 场次
     sess_file = os.path.join(RAW, f"sessions_{year}_{parts[2]}.json")
     race_key = f"RC{sid}" if len(sid) == 3 else sid
+    is_red_flag = False
     if os.path.exists(sess_file):
         sess_data = json.load(open(sess_file))
         for s in sess_data.get("data", []):
             if "SSP" in s.get("id","") and s.get("attributes",{}).get("source_id") == sid:
-                race_key = s.get("attributes", {}).get("short_name", sid)
+                sa = s.get("attributes", {})
+                race_key = sa.get("short_name", sid)
+                desc = sa.get("description", "") or sa.get("brief_description", "")
+                if "RED FLAG" in desc.upper():
+                    is_red_flag = True
+    if is_red_flag:
+        continue
     
     if circuit_id not in history:
         history[circuit_id] = {}
@@ -203,9 +212,9 @@ with open(out_path, "w", encoding="utf-8") as f:
     json.dump(history, f, ensure_ascii=False, indent=2)
 
 total = sum(len(entries) for cid in history for year, races in history[cid].items() for entries in [races])
-matched = sum(1 for cid in circuits_2026 if cid in history)
+matched = sum(1 for cid in cur_circuits if cid in history)
 print(f"\n✅ 已生成 {out_path}")
-print(f"   匹配赛道: {matched}/{len(circuits_2026)}")
+print(f"   匹配赛道: {matched}/{len(cur_circuits)}")
 print(f"   历史记录: {total} 条")
 PYEOF
 

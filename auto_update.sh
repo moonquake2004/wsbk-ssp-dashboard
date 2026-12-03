@@ -13,6 +13,11 @@ BASEDIR="$(cd "$(dirname "$0")" && pwd)"
 cd "$BASEDIR"
 LOG="$BASEDIR/auto_update.log"
 
+# 日志轮转: 超过 1MB 时保留最后 2000 行，避免无限增长
+if [ -f "$LOG" ] && [ "$(wc -c < "$LOG")" -gt 1048576 ]; then
+  tail -n 2000 "$LOG" > "$LOG.tmp" && mv "$LOG.tmp" "$LOG"
+fi
+
 FORCE=false
 [ "${1:-}" = "--force" ] && FORCE=true
 

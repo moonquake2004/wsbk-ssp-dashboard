@@ -1,26 +1,32 @@
 #!/bin/bash
-# WSBK 2026 WorldSSP 成绩采集脚本
+# WSBK WorldSSP 成绩采集脚本
 # 数据源: WorldSBK 官方 pulselive API (api.wsbk.pulselive.com)
-# 输出: data.json (含分站、车手、每场比赛成绩)
+# 用法:
+#   bash fetch_data.sh        # 默认拉取当前赛季 (2027)，写入 data.json 和 seasons/2027.json
+#   bash fetch_data.sh 2026   # 拉取指定赛季，仅写入 seasons/2026.json
 
 set -e
+DEFAULT_SEASON="2027"
+SEASON="${1:-${SEASON:-$DEFAULT_SEASON}}"
+export SEASON DEFAULT_SEASON
 UA="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36"
 API="https://api.wsbk.pulselive.com"
 DIR="$(cd "$(dirname "$0")" && pwd)"
-RAW="$DIR/raw"
-mkdir -p "$RAW"
+export DIR
+RAW="$DIR/raw/$SEASON"
+mkdir -p "$RAW" "$DIR/seasons"
 
 # --retry 4: 网络抖动/超时自动重试，避免单次超时导致整个抓取中止
 get() { curl -sS --retry 4 --retry-delay 2 --retry-all-errors -A "$UA" -H "x-client: FE" -H "Referer: https://www.worldsbk.com/" -m 20 "$API$1"; }
 
-echo "=== 1) 拉取分站列表 ==="
-get "/wsbk-events/v1/seasons/2026/rounds" > "$RAW/rounds.json"
+echo "=== 1) 拉取 ${SEASON} 分站列表 ==="
+get "/wsbk-events/v1/seasons/${SEASON}/rounds" > "$RAW/rounds.json"
 echo "rounds.json: $(wc -c < "$RAW/rounds.json") 字节"
 
 echo ""
-echo "=== 2) 拉取积分榜 (车手 + 厂商) ==="
-get "/wsbk-results/v1/seasons/2026/categories/SSP/riders/standings" > "$RAW/standings_riders.json"
-get "/wsbk-results/v1/seasons/2026/categories/SSP/manufacturers/standings" > "$RAW/standings_manuf.json" 2>/dev/null || true
+echo "=== 2) 拉取 ${SEASON} 积分榜 (车手 + 厂商) ==="
+get "/wsbk-results/v1/seasons/${SEASON}/categories/SSP/riders/standings" > "$RAW/standings_riders.json"
+get "/wsbk-results/v1/seasons/${SEASON}/categories/SSP/manufacturers/standings" > "$RAW/standings_manuf.json" 2>/dev/null || true
 echo "standings_riders.json: $(wc -c < "$RAW/standings_riders.json") 字节"
 
 echo ""
@@ -37,11 +43,21 @@ for r in d['data']:
 
 for RD in $ROUNDS; do
     echo "--- 分站 $RD ---"
-    get "/wsbk-events/v1/seasons/2026/rounds/$RD/sessions" > "$RAW/sessions_$RD.json"
-    # Race1 = source_id 001, Race2 = 002
-    for SID in 001 002; do
+    get "/wsbk-events/v1/seasons/${SEASON}/rounds/$RD/sessions" > "$RAW/sessions_$RD.json"
+    SIDS=$(python3 -c "
+import json
+d=json.load(open('$RAW/sessions_$RD.json'))
+for s in d.get('data',[]):
+    if 'SSP' not in s.get('id',''): continue
+    sa=s.get('attributes',{})
+    if sa.get('short_name') in ('RC1','RC2','SP'):
+        desc=(sa.get('description','') or sa.get('brief_description','')).upper()
+        if 'RED FLAG' in desc: continue
+        print(sa.get('source_id',''))
+" 2>/dev/null)
+    for SID in $SIDS; do
         OUT="$RAW/result_${RD}_${SID}.json"
-        get "/wsbk-results/v1/seasons/2026/categories/SSP/rounds/$RD/sessions/$SID/results" > "$OUT"
+        get "/wsbk-results/v1/seasons/${SEASON}/categories/SSP/rounds/$RD/sessions/$SID/results" > "$OUT"
         CNT=$(python3 -c "import json; d=json.load(open('$OUT')); print(len(d.get('data',[])))" 2>/dev/null || echo "ERR")
         echo "  Race $SID: $CNT 车手 -> $OUT ($(wc -c < "$OUT") 字节)"
     done
@@ -51,7 +67,10 @@ echo ""
 echo "=== 4) 聚合为 data.json ==="
 python3 <<'PYEOF'
 import json, os
-RAW = os.path.join(os.path.dirname(os.path.abspath(__file__)), "raw")
+BASE_DIR = os.environ.get("DIR") or os.getcwd()
+SEASON = os.environ.get("SEASON", "2027")
+DEFAULT_SEASON = os.environ.get("DEFAULT_SEASON", "2027")
+RAW = os.path.join(BASE_DIR, "raw", SEASON)
 
 def load(name):
     with open(os.path.join(RAW, name)) as f:
@@ -123,6 +142,8 @@ teams = {}
 # 所有比赛成绩
 races = []
 for rd in round_order:
+    if rounds[rd].get("status") == "NOT-STARTED":
+        continue
     # 找该站 sessions, 确定 race1/race2 的 source_id
     try:
         sess = load(f"sessions_{rd}.json")["data"]
@@ -139,12 +160,27 @@ for rd in round_order:
         #   002 = "Race 2 - Red Flag" (红旗场, 不计入最终成绩)
         #   102 = "Race 2"           (正式的最终成绩)
         # 因此这里**排除 description 含 "Red Flag" 的场次**, 取正式的最终成绩。
-        if short in ("RC1", "RC2"):
+        if short in ("RC1", "RC2", "SP"):
             desc = sa.get("description", "") or sa.get("brief_description", "")
             if "RED FLAG" in desc.upper():
                 continue
             sid = sa.get("source_id", "")
             ssp_races[short] = sid
+
+    # 解析该站 Superpole 排位赛发车顺位 (rider_id -> grid_pos)
+    grid_map = {}
+    sp_sid = ssp_races.get("SP")
+    if sp_sid:
+        try:
+            sp_res = load(f"result_{rd}_{sp_sid}.json")
+            for entry in sp_res.get("data", []):
+                at_sp = entry.get("attributes", {})
+                r_rel = entry.get("relationships", {}).get("rider", {}).get("data")
+                rid_sp = r_rel["id"] if r_rel else entry["id"]
+                if at_sp.get("position"):
+                    grid_map[rid_sp] = at_sp["position"]
+        except FileNotFoundError:
+            pass
 
     for race_key in ("RC1", "RC2"):
         sid = ssp_races.get(race_key)
@@ -200,6 +236,7 @@ for rd in round_order:
 
             results.append({
                 "pos": at.get("position"),
+                "grid": grid_map.get(rider_id),
                 "rider_id": rider_id,
                 "number": at.get("number"),
                 "team": team_info.get("name", ""),
@@ -293,10 +330,16 @@ MOTORBIKE_MODELS = {
 }
 
 # 为每场比赛结果填入摩托车型号名称
+unknown_models = set()
 for race in races:
     for res in race["results"]:
         mb_id = res.get("motorbike_model_id", "")
-        res["motorcycle"] = MOTORBIKE_MODELS.get(mb_id, "")
+        model_name = MOTORBIKE_MODELS.get(mb_id, "")
+        if mb_id and not model_name:
+            unknown_models.add(mb_id)
+        res["motorcycle"] = model_name
+if unknown_models:
+    print(f"⚠️  发现未映射的摩托车型号 UUID ({len(unknown_models)} 个): {sorted(unknown_models)}")
 
 # 车手级车队和摩托车型号 (取最近一场比赛的数据)
 from collections import OrderedDict
@@ -318,7 +361,7 @@ for rid, info in riders.items():
     info["motorcycle"] = lt.get("motorcycle", "")
 
 out = {
-    "season": 2026,
+    "season": int(os.environ.get("SEASON", 2027)),
     "category": "SSP",
     "category_name": "WorldSSP",
     "generated_at": __import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat().replace("+00:00","Z"),
@@ -332,11 +375,17 @@ out = {
     "manufacturer_standings": manufacturer_standings,
 }
 
-out_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data.json")
-with open(out_path, "w", encoding="utf-8") as f:
+season_path = os.path.join(BASE_DIR, "seasons", f"{SEASON}.json")
+with open(season_path, "w", encoding="utf-8") as f:
     json.dump(out, f, ensure_ascii=False, indent=2)
 
-print(f"\n✅ 已生成 {out_path}")
+out_path = season_path
+if SEASON == DEFAULT_SEASON:
+    out_path = os.path.join(BASE_DIR, "data.json")
+    with open(out_path, "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, indent=2)
+
+print(f"\n✅ 已生成 {out_path} (并归档至 {season_path})")
 print(f"   分站数: {len(rounds)}")
 print(f"   比赛场次: {len(races)}")
 print(f"   车手数: {len(riders)}")
