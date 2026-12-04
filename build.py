@@ -391,6 +391,7 @@ def build_season_payload(raw):
         rt = race["race"]
         max_laps = max((r.get("laps") or 0 for r in race.get("results", [])), default=0)
         by_team = {}
+        race_brand_best = {}
         for res in race.get("results", []):
             rid = res["rider_id"]
             pos = res.get("pos")
@@ -428,27 +429,42 @@ def build_season_payload(raw):
 
             if brand:
                 ma = mfr_agg.setdefault(brand, {
-                    "name": brand, "riders": set(), "starts": 0, "wins": 0, "podiums": 0,
+                    "name": brand, "riders": set(), "teams": set(), "models": set(),
+                    "starts": 0, "wins": 0, "podiums": 0, "fl": 0,
                     "poles": set(), "grids": [], "positions": [], "speeds": [], "max_speed": 0, "dnf": 0,
+                    "round_pts": {},
                 })
                 ma["riders"].add(rid)
+                if tm:
+                    ma["teams"].add(tm)
+                if res.get("motorcycle"):
+                    ma["models"].add(res.get("motorcycle"))
                 ma["starts"] += 1
                 if pos == 1:
                     ma["wins"] += 1
                 if pos in (1, 2, 3):
                     ma["podiums"] += 1
+                if res.get("fastest_lap_pos") == 1:
+                    ma["fl"] += 1
                 if grid == 1:
                     ma["poles"].add(rd_id)
                 if grid:
                     ma["grids"].append(grid)
                 if status == "Classified" and pos:
                     ma["positions"].append(pos)
+                    if 1 <= pos <= 15:
+                        pts_b = POINTS_SCALE[pos - 1]
+                        if pts_b > race_brand_best.get(brand, 0):
+                            race_brand_best[brand] = pts_b
                 if spd:
                     ma["speeds"].append(spd)
                     if spd > ma["max_speed"]:
                         ma["max_speed"] = spd
                 if status != "Classified":
                     ma["dnf"] += 1
+
+        for b_name, b_pts in race_brand_best.items():
+            mfr_agg[b_name]["round_pts"][rd_id] = mfr_agg[b_name]["round_pts"].get(rd_id, 0) + b_pts
 
         # 队友内战统计 (同队同场 >=2 人)
         for tm, entries in by_team.items():
@@ -481,16 +497,28 @@ def build_season_payload(raw):
                         else:
                             tp["sp_2"] += 1
 
+    mfr_official = {_mot_brand(m["name"]) or m["name"]: m for m in front_manufacturers}
     mfr_matrix = sorted([{
-        "name": m["name"], "riders_count": len(m["riders"]), "starts": m["starts"],
-        "wins": m["wins"], "podiums": m["podiums"], "poles": len(m["poles"]),
+        "name": m["name"],
+        "pos": mfr_official.get(m["name"], {}).get("pos"),
+        "points": mfr_official.get(m["name"], {}).get("points", 0),
+        "models": sorted(m["models"]),
+        "teams": sorted(m["teams"]),
+        "teams_count": len(m["teams"]),
+        "riders_count": len(m["riders"]), "starts": m["starts"],
+        "wins": m["wins"], "podiums": m["podiums"], "poles": len(m["poles"]), "fl": m["fl"],
         "avg_grid": round(sum(m["grids"]) / len(m["grids"]), 1) if m["grids"] else 0,
         "avg_pos": round(sum(m["positions"]) / len(m["positions"]), 1) if m["positions"] else 0,
         "avg_speed": round(sum(m["speeds"]) / len(m["speeds"]), 1) if m["speeds"] else 0,
         "max_speed": round(m["max_speed"], 1) if m["max_speed"] else 0,
         "dnf": m["dnf"],
         "dnf_rate": round(m["dnf"] * 100 / m["starts"], 1) if m["starts"] else 0,
-    } for m in mfr_agg.values()], key=lambda x: (x["wins"], x["podiums"], -x["avg_pos"]), reverse=True)
+        "round_pts": [m["round_pts"].get(rd, 0) for rd in round_order],
+        "top_riders": [
+            {"id": r["id"], "name": r["name"], "num": r["num"], "country": r["country"], "points": r["points"], "wins": r["wins"], "podiums": r["podiums"]}
+            for r in front_riders if _mot_brand(r.get("motorcycle", "")) == m["name"]
+        ][:6],
+    } for m in mfr_agg.values()], key=lambda x: (x["points"], x["wins"], x["podiums"]), reverse=True)
 
     teammate_h2h = []
     for tp in team_pairs.values():
@@ -1070,6 +1098,7 @@ HTML = r"""<!DOCTYPE html>
       <div class="nav-item active" data-view="overview"><span class="ico">◉</span>赛季概览 & 赛历卡片</div>
       <div class="nav-item" data-view="standings"><span class="ico">🏆</span>积分榜 & 车手 PK</div>
       <div class="nav-item" data-view="teams"><span class="ico">🛡️</span>车队专栏</div>
+      <div class="nav-item" data-view="manufacturers"><span class="ico">🏭</span>厂商专栏</div>
       <div class="nav-item" data-view="races"><span class="ico">🏁</span>比赛成绩</div>
       <div class="nav-item" data-view="heatmap"><span class="ico">▤</span>赛季全景</div>
       <div class="nav-item" data-view="analytics"><span class="ico">📊</span>深度分析与榜单</div>
@@ -1214,7 +1243,7 @@ function applyHash(){
   if(parts[0] && BUNDLE.seasons[parts[0]]) curSeason = parts[0];
   const d = D();
   if(!curRound || !d.rounds[curRound]) curRound = d.round_order[0] || '';
-  if(parts[1] && ['overview','standings','teams','races','roundDetail','heatmap','analytics','rules'].includes(parts[1])) curView = parts[1];
+  if(parts[1] && ['overview','standings','teams','manufacturers','races','roundDetail','heatmap','analytics','rules'].includes(parts[1])) curView = parts[1];
   if(parts[2] && d.rounds[parts[2]]) setRound(parts[2]);
 }
 
@@ -1300,6 +1329,7 @@ function render(){
   if(curView==='overview') c.innerHTML = viewOverview();
   else if(curView==='standings') c.innerHTML = viewStandings();
   else if(curView==='teams') c.innerHTML = viewTeams();
+  else if(curView==='manufacturers') c.innerHTML = viewManufacturers();
   else if(curView==='races') c.innerHTML = viewRaces();
   else if(curView==='roundDetail') c.innerHTML = viewRoundDetail();
   else if(curView==='heatmap') c.innerHTML = viewHeatmap();
@@ -1717,7 +1747,7 @@ function viewStandings(){
     mfs.forEach((m, i) => {
       const pct = Math.round((m.points / maxPts) * 100);
       const pk = i < 3 ? ('p' + (i + 1)) : '';
-      html += `<div class="mfr-row" style="cursor:pointer" onclick="setMfrFilter('${escH(motBrand(m.name)||m.name)}')">
+      html += `<div class="mfr-row" style="cursor:pointer" onclick="openManufacturer('${escH(motBrand(m.name)||m.name)}')">
         <div class="mfr-rank ${pk}">${m.pos||i+1}</div>
         <div class="mfr-info">
           <div class="mfr-name">${motChip(m.name)}<span class="mfr-cn">${escH(CN_MFR[m.name]||'')}</span></div>
@@ -1859,6 +1889,167 @@ function openTeam(teamName){
   h += `</div><div class="dr-section-t">分站积分产出</div><div class="pr-grid">`;
   (d.round_order || []).forEach((rd, idx) => {
     const pts = (t.round_pts && t.round_pts[idx]) || 0;
+    const rInfo = d.rounds[rd] || {};
+    h += `<div class="pr-row" style="grid-template-columns:1fr auto">
+      <div><div class="rnd">${flag(rInfo.country)} ${escH(rd)}</div><div class="rc">${escH(rInfo.date||'')}</div></div>
+      <div class="pp" style="color:${pts>0?'var(--accent)':'var(--sec2)'}">+${pts}</div>
+    </div>`;
+  });
+  h += `</div>`;
+  document.getElementById('drawerPanel').innerHTML = h;
+  document.getElementById('drawer').classList.add('open');
+}
+
+// ===== 厂商专栏 =====
+function renderMfrProgressionSVG(d, mfrs){
+  const top5 = mfrs.slice(0, 5);
+  if(!top5.length || !(d.round_order||[]).length) return '';
+  const rounds = d.round_order;
+  const W = 720, H = 210, padL = 42, padR = 20, padT = 18, padB = 28;
+  const seriesList = top5.map(m => {
+    let cum = 0;
+    const pts = (m.round_pts || []).map(v => (cum += v));
+    return { name: m.name, pts };
+  });
+  const maxY = Math.max(...seriesList.flatMap(s => s.pts), 25);
+  const stepX = rounds.length > 1 ? (W - padL - padR) / (rounds.length - 1) : 1;
+  const yAt = v => padT + (H - padT - padB) * (1 - v / maxY);
+
+  let grid = '';
+  for(let k = 0; k <= 4; k++){
+    const val = Math.round((maxY / 4) * k);
+    const y = yAt(val);
+    grid += `<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3,3"/>
+      <text x="${padL-6}" y="${y+3}" fill="#63636a" font-size="10" text-anchor="end">${val}</text>`;
+  }
+  rounds.forEach((rd, idx) => {
+    grid += `<text x="${padL + idx * stepX}" y="${H-8}" fill="#98989f" font-size="10" text-anchor="middle">${escH(rd)}</text>`;
+  });
+
+  let paths = '', leg = '';
+  seriesList.forEach((s, idx) => {
+    const col = CHART_COLORS[idx % CHART_COLORS.length];
+    const pts = s.pts.map((v, i) => `${(padL + i * stepX).toFixed(1)},${yAt(v).toFixed(1)}`).join(' ');
+    paths += `<polyline class="svg-line" pathLength="100" fill="none" stroke="${col}" stroke-width="2.4" style="animation-delay:${idx*90}ms" points="${pts}"/>`;
+    s.pts.forEach((v, i) => {
+      paths += `<circle cx="${(padL + i * stepX).toFixed(1)}" cy="${yAt(v).toFixed(1)}" r="3" fill="${col}"><title>${escH(s.name)} · ${escH(rounds[i])}: ${v} pts</title></circle>`;
+    });
+    leg += `<span><i style="background:${col}"></i>${escH(s.name)} (${escH(CN_MFR[s.name]||'')})</span>`;
+  });
+
+  return `<div class="card"><div class="card-hd"><h3>📈 TOP 5 制造商积分走势</h3><span class="meta">按每场该品牌最佳完赛车手积分累计</span></div>
+    <div class="svg-chart-wrap">
+      <svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:900px;height:auto;display:block">${grid}${paths}</svg>
+      <div class="svg-legend">${leg}</div>
+    </div></div>`;
+}
+
+function viewManufacturers(){
+  const d = D();
+  const mfrs = d.mfr_matrix || [];
+  let html = `<div class="page-title"><h2>${d.season} 厂商专栏</h2><span class="cnt">${mfrs.length} 家制造商</span></div>
+    <div class="page-desc">官方制造商积分、参赛车型矩阵、极速峰值、合作车队与核心车手贡献</div>`;
+  if(!mfrs.length){
+    return html + `<div class="empty-note">${d.season} 赛季尚未开赛，厂商性能与积分数据将在首站后更新</div>`;
+  }
+
+  const topMfr = mfrs[0];
+  const spdMfr = [...mfrs].sort((a,b) => (b.max_speed||0) - (a.max_speed||0))[0];
+  const relMfr = [...mfrs].filter(m => m.starts >= 10).sort((a,b) => a.dnf_rate - b.dnf_rate)[0] || topMfr;
+
+  html += `<div class="hero-grid">
+    <div class="hero-card lead">
+      <div class="crown">🏭</div>
+      <div style="flex:1;min-width:0"><div class="ti gold">领跑制造商</div>
+        <div class="nm">${escH(topMfr.name)} <span style="font-size:13px;color:var(--sec)">${escH(CN_MFR[topMfr.name]||'')}</span></div>
+        <div class="mt">${motChip((topMfr.models&&topMfr.models[0])||topMfr.name)} · ${topMfr.wins}胜 · ${topMfr.podiums}领奖台 · ${topMfr.poles}杆位</div></div>
+      <div style="text-align:right"><div style="font-size:30px;font-weight:800;color:var(--accent)" data-count="${topMfr.points}">${topMfr.points}</div><div style="font-size:11px;color:var(--sec)">PTS</div></div>
+    </div>
+    <div class="hero-card">
+      <div class="ti blue">🚀 最快极速厂商</div>
+      <div class="nm" style="font-size:14px;margin-top:6px">${escH(spdMfr.name)} ${escH(CN_MFR[spdMfr.name]||'')}</div>
+      <div class="mt">${motChip((spdMfr.models&&spdMfr.models[0])||spdMfr.name)}</div>
+      <div class="mt">${spdMfr.max_speed||'—'} km/h</div>
+    </div>
+    <div class="hero-card">
+      <div class="ti green">🎯 最稳可靠厂商</div>
+      <div class="nm" style="font-size:14px;margin-top:6px">${escH(relMfr.name)} ${escH(CN_MFR[relMfr.name]||'')}</div>
+      <div class="mt">${motChip((relMfr.models&&relMfr.models[0])||relMfr.name)}</div>
+      <div class="mt">退赛率 ${relMfr.dnf_rate}% (${relMfr.starts}场次)</div>
+    </div>
+  </div>`;
+
+  html += renderMfrProgressionSVG(d, mfrs);
+
+  html += `<div class="round-cards-grid">`;
+  mfrs.forEach((m, idx) => {
+    const rank = m.pos || (idx + 1);
+    const pk = rank <= 3 ? ('p' + rank) : '';
+    const ridersHtml = (m.top_riders || []).slice(0, 4).map(r =>
+      `<span class="f-chip" onclick="event.stopPropagation();openRider('${escH(r.id)}')">${flag(r.country)} #${r.num||'-'} ${escH(r.name)} (${r.points})</span>`
+    ).join('');
+    html += `<div class="round-card" onclick="openManufacturer('${escH(m.name)}')">
+      <div class="rc-top">
+        <div style="min-width:0">
+          <div class="rc-title"><span class="pos ${pk}" style="margin-right:6px">#${rank}</span>${motChip(m.name)} <span style="font-size:12px;color:var(--sec)">${escH(CN_MFR[m.name]||'')}</span></div>
+          <div class="rc-sub">${escH((m.models||[]).join(' / ')||m.name)} · ${m.teams_count} 支车队 · ${m.riders_count} 位车手</div>
+        </div>
+        <div style="text-align:right;font-weight:800;font-size:18px;color:var(--accent)">${m.points}<div style="font-size:9px;color:var(--sec2);font-weight:600">PTS</div></div>
+      </div>
+      <div class="sc-metrics" style="margin-bottom:0;flex-wrap:wrap">
+        <span>胜场 <b>${m.wins}</b></span>
+        <span>领奖台 <b>${m.podiums}</b></span>
+        <span>杆位 <b>${m.poles}</b></span>
+        <span>极速 <b>${m.max_speed||'—'}</b></span>
+        <span>均完赛 <b>${m.avg_pos?'P'+m.avg_pos:'—'}</b></span>
+        <span>退赛率 <b>${m.dnf_rate}%</b></span>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:5px;padding-top:8px;border-top:1px dashed var(--sep)">${ridersHtml}</div>
+    </div>`;
+  });
+  html += `</div>`;
+  return html;
+}
+
+function openManufacturer(brandName){
+  const d = D();
+  const m = (d.mfr_matrix || []).find(x => x.name === brandName);
+  if(!m) return;
+  const rank = m.pos || ((d.mfr_matrix || []).indexOf(m) + 1);
+  let h = `<button class="dr-close" onclick="closeDrawer()">×</button>
+    <div class="dr-header">
+      <div class="nb">第 #${rank} 名制造商 · ${escH(d.season)} WorldSSP</div>
+      <div class="nm">🏭 ${escH(m.name)} ${escH(CN_MFR[m.name]||'')}</div>
+      <div class="ct">${escH((m.models||[]).join(' / '))} · ${m.teams_count} 支车队 · ${m.riders_count} 位车手</div>
+    </div>
+    <div class="dr-stats">
+      ${ds(m.points, '官方积分', 'accent')}
+      ${ds(m.wins, '分站胜场', 'gold')}
+      ${ds(m.podiums, '领奖台')}
+      ${ds(m.poles, 'Superpole杆位')}
+      ${ds(m.fl||0, '最快圈')}
+      ${ds(m.max_speed||'—', '最高极速km/h')}
+      ${ds(m.avg_pos?('P'+m.avg_pos):'—', '平均完赛')}
+      ${ds(m.dnf_rate+'%', '退赛率')}
+    </div>
+    <div class="dr-section-t">合作车队 (${m.teams_count})</div>
+    <div class="pr-grid">`;
+  (m.teams || []).forEach(tm => {
+    h += `<div class="pr-row" style="grid-template-columns:1fr auto;cursor:pointer" onclick="openTeam('${escH(tm)}')">
+      <div class="rnd">🛡️ ${escH(tm)}</div>
+      <div style="font-size:11px;color:var(--accent)">查看 →</div>
+    </div>`;
+  });
+  h += `</div><div class="dr-section-t">核心车手贡献</div><div class="pr-grid">`;
+  (m.top_riders || []).forEach(r => {
+    h += `<div class="pr-row" style="grid-template-columns:1fr auto;cursor:pointer" onclick="openRider('${escH(r.id)}')">
+      <div><div class="rnd">${flag(r.country)} #${r.num||'-'} ${escH(r.name)}</div><div class="rc">${r.wins}胜 · ${r.podiums}台</div></div>
+      <div class="pp" style="color:var(--accent)">${r.points} PTS</div>
+    </div>`;
+  });
+  h += `</div><div class="dr-section-t">分站制造商积分</div><div class="pr-grid">`;
+  (d.round_order || []).forEach((rd, idx) => {
+    const pts = (m.round_pts && m.round_pts[idx]) || 0;
     const rInfo = d.rounds[rd] || {};
     h += `<div class="pr-row" style="grid-template-columns:1fr auto">
       <div><div class="rnd">${flag(rInfo.country)} ${escH(rd)}</div><div class="rc">${escH(rInfo.date||'')}</div></div>
@@ -2400,6 +2591,167 @@ function openRider(id){
   document.getElementById('drawerPanel').innerHTML = h;
   document.getElementById('drawer').classList.add('open');
 }
+
+// ===== 厂商专栏 =====
+function renderMfrProgressionSVG(d, mfrs){
+  const top5 = mfrs.slice(0, 5);
+  if(!top5.length || !(d.round_order||[]).length) return '';
+  const rounds = d.round_order;
+  const W = 720, H = 210, padL = 42, padR = 20, padT = 18, padB = 28;
+  const seriesList = top5.map(m => {
+    let cum = 0;
+    const pts = (m.round_pts || []).map(v => (cum += v));
+    return { name: m.name, pts };
+  });
+  const maxY = Math.max(...seriesList.flatMap(s => s.pts), 25);
+  const stepX = rounds.length > 1 ? (W - padL - padR) / (rounds.length - 1) : 1;
+  const yAt = v => padT + (H - padT - padB) * (1 - v / maxY);
+
+  let grid = '';
+  for(let k = 0; k <= 4; k++){
+    const val = Math.round((maxY / 4) * k);
+    const y = yAt(val);
+    grid += `<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3,3"/>
+      <text x="${padL-6}" y="${y+3}" fill="#63636a" font-size="10" text-anchor="end">${val}</text>`;
+  }
+  rounds.forEach((rd, idx) => {
+    grid += `<text x="${padL + idx * stepX}" y="${H-8}" fill="#98989f" font-size="10" text-anchor="middle">${escH(rd)}</text>`;
+  });
+
+  let paths = '', leg = '';
+  seriesList.forEach((s, idx) => {
+    const col = CHART_COLORS[idx % CHART_COLORS.length];
+    const pts = s.pts.map((v, i) => `${(padL + i * stepX).toFixed(1)},${yAt(v).toFixed(1)}`).join(' ');
+    paths += `<polyline class="svg-line" pathLength="100" fill="none" stroke="${col}" stroke-width="2.4" style="animation-delay:${idx*90}ms" points="${pts}"/>`;
+    s.pts.forEach((v, i) => {
+      paths += `<circle cx="${(padL + i * stepX).toFixed(1)}" cy="${yAt(v).toFixed(1)}" r="3" fill="${col}"><title>${escH(s.name)} · ${escH(rounds[i])}: ${v} pts</title></circle>`;
+    });
+    leg += `<span><i style="background:${col}"></i>${escH(s.name)} (${escH(CN_MFR[s.name]||'')})</span>`;
+  });
+
+  return `<div class="card"><div class="card-hd"><h3>📈 TOP 5 制造商积分走势</h3><span class="meta">按每场该品牌最佳完赛车手积分累计</span></div>
+    <div class="svg-chart-wrap">
+      <svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:900px;height:auto;display:block">${grid}${paths}</svg>
+      <div class="svg-legend">${leg}</div>
+    </div></div>`;
+}
+
+function viewManufacturers(){
+  const d = D();
+  const mfrs = d.mfr_matrix || [];
+  let html = `<div class="page-title"><h2>${d.season} 厂商专栏</h2><span class="cnt">${mfrs.length} 家制造商</span></div>
+    <div class="page-desc">官方制造商积分、参赛车型矩阵、极速峰值、合作车队与核心车手贡献</div>`;
+  if(!mfrs.length){
+    return html + `<div class="empty-note">${d.season} 赛季尚未开赛，厂商性能与积分数据将在首站后更新</div>`;
+  }
+
+  const topMfr = mfrs[0];
+  const spdMfr = [...mfrs].sort((a,b) => (b.max_speed||0) - (a.max_speed||0))[0];
+  const relMfr = [...mfrs].filter(m => m.starts >= 10).sort((a,b) => a.dnf_rate - b.dnf_rate)[0] || topMfr;
+
+  html += `<div class="hero-grid">
+    <div class="hero-card lead">
+      <div class="crown">🏭</div>
+      <div style="flex:1;min-width:0"><div class="ti gold">领跑制造商</div>
+        <div class="nm">${escH(topMfr.name)} <span style="font-size:13px;color:var(--sec)">${escH(CN_MFR[topMfr.name]||'')}</span></div>
+        <div class="mt">${motChip((topMfr.models&&topMfr.models[0])||topMfr.name)} · ${topMfr.wins}胜 · ${topMfr.podiums}领奖台 · ${topMfr.poles}杆位</div></div>
+      <div style="text-align:right"><div style="font-size:30px;font-weight:800;color:var(--accent)" data-count="${topMfr.points}">${topMfr.points}</div><div style="font-size:11px;color:var(--sec)">PTS</div></div>
+    </div>
+    <div class="hero-card">
+      <div class="ti blue">🚀 最快极速厂商</div>
+      <div class="nm" style="font-size:14px;margin-top:6px">${escH(spdMfr.name)} ${escH(CN_MFR[spdMfr.name]||'')}</div>
+      <div class="mt">${motChip((spdMfr.models&&spdMfr.models[0])||spdMfr.name)}</div>
+      <div class="mt">${spdMfr.max_speed||'—'} km/h</div>
+    </div>
+    <div class="hero-card">
+      <div class="ti green">🎯 最稳可靠厂商</div>
+      <div class="nm" style="font-size:14px;margin-top:6px">${escH(relMfr.name)} ${escH(CN_MFR[relMfr.name]||'')}</div>
+      <div class="mt">${motChip((relMfr.models&&relMfr.models[0])||relMfr.name)}</div>
+      <div class="mt">退赛率 ${relMfr.dnf_rate}% (${relMfr.starts}场次)</div>
+    </div>
+  </div>`;
+
+  html += renderMfrProgressionSVG(d, mfrs);
+
+  html += `<div class="round-cards-grid">`;
+  mfrs.forEach((m, idx) => {
+    const rank = m.pos || (idx + 1);
+    const pk = rank <= 3 ? ('p' + rank) : '';
+    const ridersHtml = (m.top_riders || []).slice(0, 4).map(r =>
+      `<span class="f-chip" onclick="event.stopPropagation();openRider('${escH(r.id)}')">${flag(r.country)} #${r.num||'-'} ${escH(r.name)} (${r.points})</span>`
+    ).join('');
+    html += `<div class="round-card" onclick="openManufacturer('${escH(m.name)}')">
+      <div class="rc-top">
+        <div style="min-width:0">
+          <div class="rc-title"><span class="pos ${pk}" style="margin-right:6px">#${rank}</span>${motChip(m.name)} <span style="font-size:12px;color:var(--sec)">${escH(CN_MFR[m.name]||'')}</span></div>
+          <div class="rc-sub">${escH((m.models||[]).join(' / ')||m.name)} · ${m.teams_count} 支车队 · ${m.riders_count} 位车手</div>
+        </div>
+        <div style="text-align:right;font-weight:800;font-size:18px;color:var(--accent)">${m.points}<div style="font-size:9px;color:var(--sec2);font-weight:600">PTS</div></div>
+      </div>
+      <div class="sc-metrics" style="margin-bottom:0;flex-wrap:wrap">
+        <span>胜场 <b>${m.wins}</b></span>
+        <span>领奖台 <b>${m.podiums}</b></span>
+        <span>杆位 <b>${m.poles}</b></span>
+        <span>极速 <b>${m.max_speed||'—'}</b></span>
+        <span>均完赛 <b>${m.avg_pos?'P'+m.avg_pos:'—'}</b></span>
+        <span>退赛率 <b>${m.dnf_rate}%</b></span>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:5px;padding-top:8px;border-top:1px dashed var(--sep)">${ridersHtml}</div>
+    </div>`;
+  });
+  html += `</div>`;
+  return html;
+}
+
+function openManufacturer(brandName){
+  const d = D();
+  const m = (d.mfr_matrix || []).find(x => x.name === brandName);
+  if(!m) return;
+  const rank = m.pos || ((d.mfr_matrix || []).indexOf(m) + 1);
+  let h = `<button class="dr-close" onclick="closeDrawer()">×</button>
+    <div class="dr-header">
+      <div class="nb">第 #${rank} 名制造商 · ${escH(d.season)} WorldSSP</div>
+      <div class="nm">🏭 ${escH(m.name)} ${escH(CN_MFR[m.name]||'')}</div>
+      <div class="ct">${escH((m.models||[]).join(' / '))} · ${m.teams_count} 支车队 · ${m.riders_count} 位车手</div>
+    </div>
+    <div class="dr-stats">
+      ${ds(m.points, '官方积分', 'accent')}
+      ${ds(m.wins, '分站胜场', 'gold')}
+      ${ds(m.podiums, '领奖台')}
+      ${ds(m.poles, 'Superpole杆位')}
+      ${ds(m.fl||0, '最快圈')}
+      ${ds(m.max_speed||'—', '最高极速km/h')}
+      ${ds(m.avg_pos?('P'+m.avg_pos):'—', '平均完赛')}
+      ${ds(m.dnf_rate+'%', '退赛率')}
+    </div>
+    <div class="dr-section-t">合作车队 (${m.teams_count})</div>
+    <div class="pr-grid">`;
+  (m.teams || []).forEach(tm => {
+    h += `<div class="pr-row" style="grid-template-columns:1fr auto;cursor:pointer" onclick="openTeam('${escH(tm)}')">
+      <div class="rnd">🛡️ ${escH(tm)}</div>
+      <div style="font-size:11px;color:var(--accent)">查看 →</div>
+    </div>`;
+  });
+  h += `</div><div class="dr-section-t">核心车手贡献</div><div class="pr-grid">`;
+  (m.top_riders || []).forEach(r => {
+    h += `<div class="pr-row" style="grid-template-columns:1fr auto;cursor:pointer" onclick="openRider('${escH(r.id)}')">
+      <div><div class="rnd">${flag(r.country)} #${r.num||'-'} ${escH(r.name)}</div><div class="rc">${r.wins}胜 · ${r.podiums}台</div></div>
+      <div class="pp" style="color:var(--accent)">${r.points} PTS</div>
+    </div>`;
+  });
+  h += `</div><div class="dr-section-t">分站制造商积分</div><div class="pr-grid">`;
+  (d.round_order || []).forEach((rd, idx) => {
+    const pts = (m.round_pts && m.round_pts[idx]) || 0;
+    const rInfo = d.rounds[rd] || {};
+    h += `<div class="pr-row" style="grid-template-columns:1fr auto">
+      <div><div class="rnd">${flag(rInfo.country)} ${escH(rd)}</div><div class="rc">${escH(rInfo.date||'')}</div></div>
+      <div class="pp" style="color:${pts>0?'var(--accent)':'var(--sec2)'}">+${pts}</div>
+    </div>`;
+  });
+  h += `</div>`;
+  document.getElementById('drawerPanel').innerHTML = h;
+  document.getElementById('drawer').classList.add('open');
+}
 function closeDrawer(){ document.getElementById('drawer').classList.remove('open'); }
 
 // ===== Cmd/Ctrl+K 快捷面板 =====
@@ -2437,6 +2789,12 @@ function renderCmdKList(q){
   (d.teams || []).forEach(t => {
     if(!s || t.name.toLowerCase().includes(s)){
       items.push({ lbl:`🛡️ ${t.name} (${t.points} pts)`, ty:'车队', fn:`closeCmdK();openTeam('${escH(t.name)}')` });
+    }
+  });
+  (d.mfr_matrix || []).forEach(m => {
+    const cn = CN_MFR[m.name] || '';
+    if(!s || m.name.toLowerCase().includes(s) || cn.includes(s)){
+      items.push({ lbl:`🏭 ${m.name} ${cn} (${m.points} pts)`, ty:'厂商', fn:`closeCmdK();openManufacturer('${escH(m.name)}')` });
     }
   });
   document.getElementById('cmdkList').innerHTML = items.slice(0, 16).map(it =>
