@@ -2,8 +2,9 @@
 
 基于 WorldSBK 官方 Pulselive API 构建的 FIM WorldSSP（世界超级运动锦标赛）多赛季单文件静态数据看板，保留 2026 完整赛季并持续追踪 2027 赛季（含 10 月上海国际赛车场收官战）。
 
-- **Netlify 在线访问**：https://wsbk-ssp-dashboard.netlify.app
+- **Google Cloud Run 在线访问**：https://wsbk-ssp-dashboard-719323887242.us-central1.run.app
 - **GitHub Pages 在线访问**：https://moonquake2004.github.io/wsbk-ssp-dashboard/
+- **Netlify 在线访问**：https://wsbk-ssp-dashboard.netlify.app
 - **GitHub 仓库**：https://github.com/moonquake2004/wsbk-ssp-dashboard
 
 ## 页面预览
@@ -64,8 +65,9 @@ python3 build.py
 
 A zero-dependency, single-file static analytics dashboard for the **FIM Supersport World Championship (WorldSSP)** powered by the official WorldSBK Pulselive API, archiving the full **2026** season and tracking **2027** (including the Shanghai International Circuit season finale).
 
-- **Live Demo (Netlify)**: https://wsbk-ssp-dashboard.netlify.app
+- **Live Demo (Google Cloud Run)**: https://wsbk-ssp-dashboard-719323887242.us-central1.run.app
 - **Live Demo (GitHub Pages)**: https://moonquake2004.github.io/wsbk-ssp-dashboard/
+- **Live Demo (Netlify)**: https://wsbk-ssp-dashboard.netlify.app
 
 ### Highlights
 - **Multi-Season Cards**: Switch seamlessly between 2027 and 2026 with season summary cards, 12-round progress timelines, and track history (2023–2026).
